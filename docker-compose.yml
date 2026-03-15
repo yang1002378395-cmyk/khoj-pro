@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  khoj-pro:
+    image: khoj-pro/khoj-pro:latest
+    container_name: khoj-pro
+    ports:
+      - "42110:42110"
+    environment:
+      - KHOJ_PRO_LICENSE=${KHOJ_PRO_LICENSE}
+      - KHOJ_ADMIN_EMAIL=${KHOJ_ADMIN_EMAIL:-admin@example.com}
+      - KHOJ_ADMIN_PASSWORD=${KHOJ_ADMIN_PASSWORD:-changeme}
+      # 中文模型配置（可选）
+      - ZHIPU_API_KEY=${ZHIPU_API_KEY:-}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+    volumes:
+      - khoj-pro-data:/root/.khoj
+      - khoj-pro-config:/root/.config
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:42110/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  khoj-pro-data:
+  khoj-pro-config:
